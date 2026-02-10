@@ -1,12 +1,27 @@
-## 使用
+# qrcode Workflow
 
-直接打开 `QRCode.alfredworkflow`
+An Alfred workflow for generating and decoding QR codes.
 
+## Usage
 
+Open `QRCode.alfredworkflow` directly to import it into Alfred.
 
-## 自定义
+## Customize
 
-- 修改  `qrcode.swift` 重新生成 qrcode 二进制
+- Modify `qrcode.swift`, then rebuild the `qrcode` binary.
+- In Alfred, locate the workflow file location in Finder and replace the `qrcode` executable.
 
-- 在Alfred 中找到 qrcode 在 Finder 位置替换即刻
+### Rebuild Example
 
+```bash
+swiftc qrcode.swift -o qrcode
+```
+
+### CLI Reference
+
+```bash
+./qrcode encode "https://example.com"
+./qrcode decode "/path/to/qrcode.png"
+```
+
+When running `encode`, the program writes `qrcode.png` to the current directory.
